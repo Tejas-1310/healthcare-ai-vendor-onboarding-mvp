@@ -1,0 +1,123 @@
+{
+  "vendor_id": "acme_health",
+  "vendor_name": "ACME Health Systems",
+  "feed_type": "claims",
+  "version": "1.0",
+  "fields": [
+    {
+      "name": "member_id",
+      "field_type": "string",
+      "required": true,
+      "allowed_values": null,
+      "min_value": null,
+      "max_value": null,
+      "pattern": "^M\\d{6}$",
+      "description": "Member identifier"
+    },
+    {
+      "name": "claim_id",
+      "field_type": "string",
+      "required": true,
+      "allowed_values": null,
+      "min_value": null,
+      "max_value": null,
+      "pattern": "^CLM\\d{3,}$",
+      "description": "Unique claim identifier"
+    },
+    {
+      "name": "provider_npi",
+      "field_type": "string",
+      "required": true,
+      "allowed_values": null,
+      "min_value": null,
+      "max_value": null,
+      "pattern": "^\\d{10}$",
+      "description": "Provider NPI number"
+    },
+    {
+      "name": "diagnosis_code",
+      "field_type": "string",
+      "required": true,
+      "allowed_values": null,
+      "min_value": null,
+      "max_value": null,
+      "pattern": null,
+      "description": "ICD-10 diagnosis code"
+    },
+    {
+      "name": "procedure_code",
+      "field_type": "string",
+      "required": true,
+      "allowed_values": null,
+      "min_value": null,
+      "max_value": null,
+      "pattern": null,
+      "description": "CPT procedure code"
+    },
+    {
+      "name": "claim_amount",
+      "field_type": "float",
+      "required": true,
+      "allowed_values": null,
+      "min_value": 0.0,
+      "max_value": 100000.0,
+      "pattern": null,
+      "description": "Claim amount in USD"
+    },
+    {
+      "name": "admit_date",
+      "field_type": "date",
+      "required": false,
+      "allowed_values": null,
+      "min_value": null,
+      "max_value": null,
+      "pattern": null,
+      "description": "Admission date"
+    },
+    {
+      "name": "discharge_date",
+      "field_type": "date",
+      "required": false,
+      "allowed_values": null,
+      "min_value": null,
+      "max_value": null,
+      "pattern": null,
+      "description": "Discharge date"
+    },
+    {
+      "name": "place_of_service",
+      "field_type": "string",
+      "required": true,
+      "allowed_values": [
+        "11",
+        "21",
+        "22",
+        "23",
+        "31",
+        "81"
+      ],
+      "min_value": null,
+      "max_value": null,
+      "pattern": null,
+      "description": "Place of service code"
+    }
+  ],
+  "business_rules": [
+    {
+      "rule_id": "DATE_SEQUENCE",
+      "description": "Admit date must be before or equal to discharge date",
+      "rule_type": "cross_field",
+      "severity": "critical",
+      "fields": [
+        "admit_date",
+        "discharge_date"
+      ],
+      "expression": null
+    }
+  ],
+  "primary_keys": [
+    "claim_id"
+  ],
+  "created_at": "2026-04-08T13:54:26.608852",
+  "updated_at": "2026-04-08T13:54:26.608852"
+}

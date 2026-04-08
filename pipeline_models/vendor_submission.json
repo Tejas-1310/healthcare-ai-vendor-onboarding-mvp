@@ -1,0 +1,96 @@
+{
+  "vendor_information": {
+    "vendor_id": "VND000123",
+    "vendor_name": "HealthCare Solutions Inc.",
+    "vendor_type": "claims_processor",
+    "contact_email": "onboarding@healthcaresolutions.com",
+    "contact_phone": "+14155551234",
+    "onboarding_status": "pending",
+    "submission_timestamp": "2026-04-08T09:00:00Z"
+  },
+  
+  "data_submission": {
+    "submission_id": "SUB20260408",
+    "submission_date": "2026-04-08",
+    "data_period_start": "2026-03-01",
+    "data_period_end": "2026-03-31",
+    "record_count": 150,
+    "file_format": "JSON",
+    "data_source": "claims_processing_system_v2.1"
+  },
+  
+  "claims_data": [
+    {
+      "member_id": "M123456",
+      "claim_id": "CLM001",
+      "provider_npi": "1234567890",
+      "diagnosis_code": "E11.9",
+      "procedure_code": "99213",
+      "service_date": "2026-03-15",
+      "claim_amount": 250.00,
+      "place_of_service": "11",
+      "claim_status": "approved"
+    },
+    {
+      "member_id": "M234567",
+      "claim_id": "CLM002",
+      "provider_npi": "2345678901",
+      "diagnosis_code": "I10",
+      "procedure_code": "99214",
+      "service_date": "2026-03-16",
+      "claim_amount": 350.00,
+      "place_of_service": "11",
+      "claim_status": "approved"
+    },
+    {
+      "member_id": "M345678",
+      "claim_id": "CLM003",
+      "provider_npi": "3456789012",
+      "diagnosis_code": "J44.0",
+      "procedure_code": "99215",
+      "service_date": "2026-03-17",
+      "claim_amount": 450.00,
+      "place_of_service": "21",
+      "claim_status": "pending"
+    },
+    {
+      "member_id": "M456789",
+      "claim_id": "CLM004",
+      "provider_npi": "4567890123",
+      "diagnosis_code": "M79.3",
+      "procedure_code": "99203",
+      "service_date": "2026-03-18",
+      "claim_amount": 200.00,
+      "place_of_service": "11",
+      "claim_status": "approved"
+    },
+    {
+      "member_id": "M567890",
+      "claim_id": "CLM005",
+      "provider_npi": "5678901234",
+      "diagnosis_code": "K21.9",
+      "procedure_code": "99204",
+      "service_date": "2026-03-19",
+      "claim_amount": 300.00,
+      "place_of_service": "11",
+      "claim_status": "approved"
+    }
+  ],
+  
+  "metadata": {
+    "total_records": 5,
+    "file_size_mb": 0.05,
+    "checksum": "a1b2c3d4e5f6",
+    "compression": "none",
+    "encryption": "AES-256"
+  },
+  
+  "vendor_attestation": {
+    "data_accuracy_confirmed": true,
+    "hipaa_compliance_confirmed": true,
+    "data_completeness_confirmed": true,
+    "attested_by": "John Smith",
+    "attested_title": "Data Quality Manager",
+    "attestation_date": "2026-04-08"
+  }
+}

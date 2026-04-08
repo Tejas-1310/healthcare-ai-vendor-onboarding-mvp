@@ -1,0 +1,243 @@
+{
+  "model_version": "1.0.0",
+  "model_name": "Healthcare Vendor Onboarding Common Model",
+  "description": "Standard data model for all healthcare vendor onboarding submissions",
+  "created_at": "2026-04-08T09:00:00Z",
+  "updated_at": "2026-04-08T09:00:00Z",
+  
+  "common_schema": {
+    "vendor_information": {
+      "vendor_id": {
+        "type": "string",
+        "required": true,
+        "pattern": "^VND[0-9]{6}$",
+        "description": "Unique vendor identifier"
+      },
+      "vendor_name": {
+        "type": "string",
+        "required": true,
+        "max_length": 200,
+        "description": "Legal vendor name"
+      },
+      "vendor_type": {
+        "type": "string",
+        "required": true,
+        "allowed_values": ["claims_processor", "eligibility_provider", "provider_network", "pharmacy_benefits", "clinical_data"],
+        "description": "Type of vendor service"
+      },
+      "contact_email": {
+        "type": "string",
+        "required": true,
+        "pattern": "^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$",
+        "description": "Primary contact email"
+      },
+      "contact_phone": {
+        "type": "string",
+        "required": false,
+        "pattern": "^\\+?[1-9]\\d{1,14}$",
+        "description": "Contact phone number"
+      }
+    },
+    
+    "data_submission": {
+      "submission_id": {
+        "type": "string",
+        "required": true,
+        "pattern": "^SUB[0-9]{8}$",
+        "description": "Unique submission identifier"
+      },
+      "submission_date": {
+        "type": "date",
+        "required": true,
+        "format": "YYYY-MM-DD",
+        "description": "Date of submission"
+      },
+      "data_period_start": {
+        "type": "date",
+        "required": true,
+        "format": "YYYY-MM-DD",
+        "description": "Start date of data period"
+      },
+      "data_period_end": {
+        "type": "date",
+        "required": true,
+        "format": "YYYY-MM-DD",
+        "description": "End date of data period"
+      },
+      "record_count": {
+        "type": "integer",
+        "required": true,
+        "min": 1,
+        "max": 1000000,
+        "description": "Total number of records"
+      },
+      "file_format": {
+        "type": "string",
+        "required": true,
+        "allowed_values": ["JSON", "CSV", "XML", "HL7", "FHIR"],
+        "description": "Data file format"
+      }
+    },
+    
+    "claims_data": {
+      "member_id": {
+        "type": "string",
+        "required": true,
+        "pattern": "^M[0-9]{6}$",
+        "description": "Member identifier"
+      },
+      "claim_id": {
+        "type": "string",
+        "required": true,
+        "pattern": "^CLM[0-9]{3,}$",
+        "description": "Unique claim identifier"
+      },
+      "provider_npi": {
+        "type": "string",
+        "required": true,
+        "pattern": "^[0-9]{10}$",
+        "description": "National Provider Identifier"
+      },
+      "diagnosis_code": {
+        "type": "string",
+        "required": true,
+        "pattern": "^[A-Z][0-9]{2}(\\.[0-9]{1,4})?$",
+        "description": "ICD-10 diagnosis code"
+      },
+      "procedure_code": {
+        "type": "string",
+        "required": false,
+        "pattern": "^[0-9]{5}$",
+        "description": "CPT procedure code"
+      },
+      "service_date": {
+        "type": "date",
+        "required": true,
+        "format": "YYYY-MM-DD",
+        "description": "Date of service"
+      },
+      "claim_amount": {
+        "type": "float",
+        "required": true,
+        "min": 0.0,
+        "max": 100000.0,
+        "description": "Claim amount in USD"
+      },
+      "place_of_service": {
+        "type": "string",
+        "required": true,
+        "allowed_values": ["11", "21", "22", "23", "31", "81"],
+        "description": "Place of service code"
+      },
+      "claim_status": {
+        "type": "string",
+        "required": true,
+        "allowed_values": ["submitted", "approved", "denied", "pending"],
+        "description": "Current claim status"
+      }
+    }
+  },
+  
+  "validation_rules": {
+    "business_rules": [
+      {
+        "rule_id": "BR001",
+        "name": "Date Sequence Validation",
+        "description": "Service date must be within data period",
+        "condition": "data_period_start <= service_date <= data_period_end",
+        "severity": "critical"
+      },
+      {
+        "rule_id": "BR002",
+        "name": "Claim Amount Validation",
+        "description": "Claim amount must be positive and within limits",
+        "condition": "0 < claim_amount <= 100000",
+        "severity": "critical"
+      },
+      {
+        "rule_id": "BR003",
+        "name": "Member ID Format",
+        "description": "Member ID must follow standard format",
+        "condition": "member_id matches pattern ^M[0-9]{6}$",
+        "severity": "critical"
+      },
+      {
+        "rule_id": "BR004",
+        "name": "NPI Validation",
+        "description": "Provider NPI must be 10 digits",
+        "condition": "provider_npi matches pattern ^[0-9]{10}$",
+        "severity": "critical"
+      },
+      {
+        "rule_id": "BR005",
+        "name": "Duplicate Claim Check",
+        "description": "No duplicate claim IDs allowed",
+        "condition": "claim_id is unique",
+        "severity": "critical"
+      }
+    ],
+    
+    "data_quality_thresholds": {
+      "completeness": {
+        "required_fields_threshold": 100,
+        "description": "Percentage of required fields that must be populated"
+      },
+      "accuracy": {
+        "invalid_values_threshold": 5,
+        "description": "Maximum percentage of invalid values allowed"
+      },
+      "consistency": {
+        "duplicate_threshold": 1,
+        "description": "Maximum percentage of duplicate records allowed"
+      },
+      "timeliness": {
+        "max_submission_delay_days": 30,
+        "description": "Maximum days between data period end and submission"
+      }
+    }
+  },
+  
+  "decision_criteria": {
+    "auto_approve": {
+      "conditions": [
+        "critical_issues_count == 0",
+        "warning_issues_count <= 5",
+        "completeness_score >= 99",
+        "accuracy_score >= 95"
+      ],
+      "description": "Automatically approve if all conditions met"
+    },
+    
+    "auto_reject": {
+      "conditions": [
+        "critical_issues_count >= 10",
+        "completeness_score < 90",
+        "accuracy_score < 80",
+        "duplicate_percentage > 5"
+      ],
+      "description": "Automatically reject if any condition met"
+    },
+    
+    "manual_review": {
+      "conditions": [
+        "critical_issues_count between 1 and 9",
+        "warning_issues_count > 5",
+        "anomaly_detected == true",
+        "new_vendor == true"
+      ],
+      "description": "Require manual review if any condition met"
+    }
+  },
+  
+  "compliance_requirements": {
+    "hipaa": {
+      "phi_fields": ["member_id", "provider_npi"],
+      "encryption_required": true,
+      "audit_logging_required": true
+    },
+    "data_retention": {
+      "retention_period_years": 7,
+      "archive_after_days": 90
+    }
+  }
+}
